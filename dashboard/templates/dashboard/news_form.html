@@ -1,0 +1,34 @@
+{% extends 'dashboard/base.html' %}
+{% block title %}Добавить новость{% endblock %}
+{% block content %}
+<div class="card shadow-sm border-0">
+  <div class="card-body">
+    <h1 class="fw-bold mb-4">
+      {% if news %}<i class="bi bi-pencil-square"></i> Редактировать новость
+      {% else %}<i class="bi bi-plus-circle"></i> Добавить новость{% endif %}
+    </h1>
+
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Заголовок</label>
+        {{ form.title }}
+      </div>
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Содержание</label>
+        {{ form.content }}
+      </div>
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Фото</label>
+        {{ form.image }}
+      </div>
+      <div class="form-check mb-3">
+        {{ form.is_published }}
+        <label class="form-check-label">Опубликовано</label>
+      </div>
+      <button type="submit" class="btn btn-success"><i class="bi bi-save"></i> Сохранить</button>
+      <a href="{% url 'dashboard_news' %}" class="btn btn-secondary ms-2">Отмена</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

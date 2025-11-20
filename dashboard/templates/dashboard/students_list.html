@@ -1,0 +1,46 @@
+{% extends 'dashboard/base.html' %}
+{% block title %}Ученики{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h1 class="fw-bold"><i class="bi bi-person-badge"></i> Ученики</h1>
+  <a href="{% url 'dashboard_students_add' %}" class="btn btn-primary">
+    <i class="bi bi-plus-circle"></i> Добавить Ученика
+  </a>
+</div>
+
+<div class="table-responsive shadow-sm bg-white rounded">
+  <table class="table align-middle ">
+    <thead class="table-light">
+      <tr>
+        <th>Фото</th>
+        <th>Имя</th>
+        <th>Фамилия</th>
+        <th>Класс</th>
+        <th>Дейсвия</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for t in students %}
+      <tr>
+        <td>
+          {% if t.photo  %}
+            <img src="{{ t.photo.url }}" alt="" class="rounded" width="80" height="60">
+          {% else %}
+            <img src="https://placehold.co/80x60?text=Фото" class="rounded">
+          {% endif %}
+        </td>
+        <td>{{ t.first_name }}</td>
+        <td>{{ t.last_name }}</td>
+        <td>{{ t.clas }}</td>
+          <td class="text-center">
+          <a href="{% url 'dashboard_students_edit' t.id %}" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil-square"></i></a>
+          <a href="{% url 'dashboard_students_delete' t.id %}" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></a>
+         </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="4" class="text-center text-muted py-4">Учеников нет</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

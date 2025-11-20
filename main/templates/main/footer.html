@@ -1,0 +1,9 @@
+<footer class="bg-white border-top py-3 mt-auto shadow-sm">
+  <div class="container d-flex justify-content-between small text-muted">
+    <div>© {{ current_year }} {{ schoolinfo.name|default:"Моя школа" }}</div>
+    <div>
+      <i class="bi bi-telephone"></i> {{ schoolinfo.phone|default:"(xxx) xxx-xx-xx" }} |
+      <i class="bi bi-envelope"></i> {{ schoolinfo.email|default:"email@example.com" }}
+    </div>
+  </div>
+</footer>

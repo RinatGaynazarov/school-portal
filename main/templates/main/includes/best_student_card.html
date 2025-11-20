@@ -1,0 +1,21 @@
+<div class="card h-100">
+  <div class="ratio ratio-4x3">
+    {% if student.photo %}
+      <img src="{{ student.photo.url }}" class="card-img-top object-fit-cover" alt="{{ student.name }}">
+    {% else %}
+      <img src="{% static 'images/default_student.jpg' %}" class="card-img-top object-fit-cover" alt="no-photo">
+    {% endif %}
+  </div>
+  <div class="card-body">
+    <h5 class="card-title">{{ student.name }}</h5>
+    {% if student.achievement %}
+      <p class="card-text"><small class="text-muted">{{ student.achievement }}</small></p>
+    {% endif %}
+    {% if student.description %}
+      <p class="card-text">{{ student.description|truncatewords:20 }}</p>
+    {% endif %}
+  </div>
+  <div class="card-footer text-muted">
+    {{ student.year }}
+  </div>
+</div>

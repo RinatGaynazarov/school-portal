@@ -1,0 +1,48 @@
+body {
+  background: #f7f9fc;
+  color: #2d3436;
+  transition: all 0.3s ease;
+}
+
+.hero-section {
+  background: linear-gradient(135deg, #eef6ff, #ffffff);
+   padding: 40px 60px;
+}
+
+.hero-img {
+  transition: transform 0.4s ease;
+}
+.hero-img:hover {
+  transform: scale(1.03);
+}
+
+.hover-card {
+  transition: all 0.3s ease;
+}
+.hover-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.fade-in {
+  animation: fadeIn 0.8s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+footer {
+  background: #ffffff;
+  border-top: 1px solid #e0e0e0;
+}
+.site-title {
+  color: #ffc107;       /* например, ярко-синий */
+
+/*  background: linear-gradient(90deg, #007bff, #00c4b4);*/
+/*  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;*/
+  font-weight: 800;
+  letter-spacing: 1px;
+}

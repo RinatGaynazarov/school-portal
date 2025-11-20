@@ -1,0 +1,9 @@
+{% extends "main/base.html" %}
+{% block title %}Контакты{% endblock %}
+{% block content %}
+<h1>Контакты школы</h1>
+<p class="lead">{{ schoolinfo.name }}</p>
+<p><i class="bi bi-geo-alt"></i> {{ schoolinfo.address }}</p>
+<p><i class="bi bi-telephone"></i> {{ schoolinfo.phone }}</p>
+<p><i class="bi bi-envelope"></i> {{ schoolinfo.email }}</p>
+{% endblock %}

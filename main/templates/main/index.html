@@ -1,0 +1,78 @@
+{% extends "main/base.html" %}
+{% load static %}
+
+{% block title %}Главная — {{ schoolinfo.name|default:"Моя школа" }}{% endblock %}
+
+{% block content %}
+<div class="hero-section py-5 mb-5 rounded-4 shadow-sm bg-white text-center">
+  <div class="row align-items-center">
+    <div class="col-md-6 text-md-start text-center">
+      <h1 class="fw-bold display-5 mb-3 site-title">Ансар-Тайп</h1>
+      <p class="fs-5 text-muted mb-3">Частная школа будущего для вашего ребёнка</p>
+      <p class="text-secondary">
+        <i class="bi bi-geo-alt text-primary"></i> Улица Таттыбубу Турсунбаевой, 103, Ош
+      </p>
+      <a href="{% url 'main:contact' %}" class="btn btn-primary btn-lg rounded-pill mt-3 px-4 shadow-sm">
+        <i class="bi bi-chat-left-text"></i> Контакты
+      </a>
+    </div>
+    <div class="col-md-6 mt-4 mt-md-0">
+      {% if schoolinfo.image %}
+        <img src="{{ schoolinfo.image.url }}" class="img-fluid rounded-4 shadow-sm hero-img" alt="Фото школы">
+      {% else %}
+        <img src="{% static 'images/School_images.jpg' %}" class="img-fluid rounded-4 shadow-sm hero-img" alt="Фото школы">
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<section class="mb-5">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-semibold text-dark">📰 Последние новости</h2>
+    <a href="#" class="btn btn-outline-primary btn-sm rounded-pill">Все новости</a>
+  </div>
+
+  <div class="row g-4">
+    {% for n in news %}
+      <div class="col-md-4">
+        <div class="card border-0 shadow-sm hover-card rounded-4 overflow-hidden h-100">
+          {% if n.image %}
+            <img src="{{ n.image.url }}" class="card-img-top" alt="{{ n.title }}">
+          {% endif %}
+          <div class="card-body">
+            <h5 class="fw-semibold">{{ n.title }}</h5>
+            <p class="text-muted small mb-2"><i class="bi bi-calendar3"></i> {{ n.published_at|date:"d M Y" }}</p>
+            <p class="text-secondary small">{{ n.content|truncatewords:20 }}</p>
+            <a href="{% url 'main:news_detail' n.pk %}" class="btn btn-outline-primary btn-sm mt-2 rounded-pill">Подробнее</a>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <p class="text-muted">Новостей пока нет.</p>
+    {% endfor %}
+  </div>
+</section>
+
+<section>
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-semibold text-dark">🏆 Лучшие ученики</h2>
+    <a href="{% url 'main:best_students' %}" class="btn btn-outline-primary btn-sm rounded-pill">Все</a>
+  </div>
+
+  <div class="row row-cols-1 row-cols-md-3 g-4">
+    {% for s in Student %}
+      <div class="col">
+        <div class="card text-center border-0 shadow-sm rounded-4 hover-card">
+          <img src="{{ s.photo.url }}" class="card-img-top rounded-top" alt="{{ s.first_name }}">
+          <div class="card-body">
+            <h5 class="fw-semibold">{{ s.first_name }}</h5>
+            <p class="text-muted small">{{ s.last_name }}</p>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <div class="alert alert-secondary rounded-4 shadow-sm">Пока нет лучших учеников.</div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

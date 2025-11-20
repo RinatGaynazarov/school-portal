@@ -1,0 +1,19 @@
+{% extends "main/base.html" %}
+{% block title %}Лучшие ученики{% endblock %}
+{% block content %}
+<h1 class="mb-4">Лучшие ученики школы</h1>
+<div class="row row-cols-1 row-cols-md-3 g-4">
+  {% for s in Student %}
+  <div class="col">
+    <div class="card text-center border-0 shadow-sm h-100">
+      <img src="{{ s.photo.url }}" class="card-img-top" alt="{{ s.name }}">
+      <div class="card-body">
+        <h5 class="fw-semibold">{{ s.first_name }}</h5>
+        <p class="text-muted">{{ s.last_name }}</p>
+        <p class="small text-secondary">{{ s.clas }}</p>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}
